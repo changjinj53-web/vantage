@@ -1,0 +1,16 @@
+== Vantage report — Synthetic Opponent on demo-bay (defense) ==
+rounds analysed: 12  |  casts: 13  |  rounds with a cast: 10  |  series: 1  |  games: 1
+
+Top 2 utility insights (sample size shown on every line):
+
+1. [medium] Synthetic Opponent on defense (demo-bay): Cypher Trapwire is cast from cell (7,16) in 9 of 12 rounds (75%), and the ability is used in 9 of 12 rounds (75%).
+   evidence: rounds 12 | rounds with cast 9 | casts 9 (0.75/round) | top-cell casts 9 | series 1
+   anti-strat: On attack against this setup: clear this cell before committing: a Recon Bolt, a Snake Bite or a Jett Cloudburst into the choke lets an entry pair break the wire without giving a body.
+
+2. [medium] Synthetic Opponent on defense (demo-bay): Killjoy Alarmbot is cast from cell (13,9) in 4 of 12 rounds (33%), and the ability is used in 4 of 12 rounds (33%).
+   evidence: rounds 12 | rounds with cast 4 | casts 4 (0.33/round) | top-cell casts 4 | series 1
+   anti-strat: On attack against this setup: bait or destroy the bot from outside its range with a long-range shot or cheap utility before the entry.
+
+== Operator profile (operator): 4 kills in 4 of 12 rounds (33%) ==
+   opp-charlie (sova) — 4 kills in 4 rounds
+   cell (22,14) — 4 kills, 4 rounds (33%)

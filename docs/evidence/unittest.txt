@@ -1,0 +1,23 @@
+test_save_load_dataset_roundtrip (test_vantage.CliRoundTripTests.test_save_load_dataset_roundtrip) ... ok
+test_casts_round_phase_and_character (test_vantage.ExtractFixtureTests.test_casts_round_phase_and_character) ... ok
+test_heatmap_on_parsed_fixture (test_vantage.ExtractFixtureTests.test_heatmap_on_parsed_fixture) ... ok
+test_kill_extracted_with_weapon (test_vantage.ExtractFixtureTests.test_kill_extracted_with_weapon) ... ok
+test_rounds_and_sides (test_vantage.ExtractFixtureTests.test_rounds_and_sides) ... ok
+test_bad_request (test_vantage.ServerTests.test_bad_request) ... ok
+test_index_html (test_vantage.ServerTests.test_index_html) ... ok
+test_insights_and_operators (test_vantage.ServerTests.test_insights_and_operators) ... ok
+test_summary_and_heatmap (test_vantage.ServerTests.test_summary_and_heatmap) ... ok
+test_ability_and_phase_filters (test_vantage.SyntheticDatasetTests.test_ability_and_phase_filters) ... ok
+test_attack_side_is_separate (test_vantage.SyntheticDatasetTests.test_attack_side_is_separate) ... ok
+test_error_on_unknown_map_or_team (test_vantage.SyntheticDatasetTests.test_error_on_unknown_map_or_team) ... ok
+test_grid_mapping (test_vantage.SyntheticDatasetTests.test_grid_mapping) ... ok
+test_heatmap_round_counts_and_share (test_vantage.SyntheticDatasetTests.test_heatmap_round_counts_and_share) ... ok
+test_insights_have_claims_and_evidence (test_vantage.SyntheticDatasetTests.test_insights_have_claims_and_evidence) ... ok
+test_operator_profile (test_vantage.SyntheticDatasetTests.test_operator_profile) ... ok
+test_summary (test_vantage.SyntheticDatasetTests.test_summary) ... ok
+test_team_resolution_by_name_and_id (test_vantage.SyntheticDatasetTests.test_team_resolution_by_name_and_id) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.532s
+
+OK

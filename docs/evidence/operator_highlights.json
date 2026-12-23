@@ -1,0 +1,345 @@
+[
+ {
+  "team": "Evil Geniuses",
+  "map": "icebox",
+  "side": "defense",
+  "kills": 8,
+  "rounds_total": 14,
+  "rounds_with_kill": 5,
+  "share_rounds": 0.357,
+  "series": 1,
+  "players": [
+   {
+    "player": "yay",
+    "character": "jett",
+    "kills": 8,
+    "rounds": 5,
+    "share_rounds": 0.357
+   }
+  ],
+  "top_cells": [
+   {
+    "col": 7,
+    "row": 22,
+    "x": -5246.4,
+    "y": 4100.0,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.071
+   },
+   {
+    "col": 10,
+    "row": 19,
+    "x": -4025.0,
+    "y": 2860.0,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.071
+   },
+   {
+    "col": 14,
+    "row": 13,
+    "x": -2396.4,
+    "y": 380.0,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.071
+   }
+  ]
+ },
+ {
+  "team": ":3",
+  "map": "summit",
+  "side": "attack",
+  "kills": 8,
+  "rounds_total": 12,
+  "rounds_with_kill": 5,
+  "share_rounds": 0.417,
+  "series": 1,
+  "players": [
+   {
+    "player": "Elab0rate",
+    "character": "chamber",
+    "kills": 8,
+    "rounds": 5,
+    "share_rounds": 0.417
+   }
+  ],
+  "top_cells": [
+   {
+    "col": 10,
+    "row": 10,
+    "x": 4950.0,
+    "y": 4652.2,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.083
+   },
+   {
+    "col": 12,
+    "row": 22,
+    "x": 5835.7,
+    "y": 10026.1,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.083
+   },
+   {
+    "col": 16,
+    "row": 20,
+    "x": 7607.1,
+    "y": 9130.4,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.083
+   }
+  ]
+ },
+ {
+  "team": "SwimTrek Blue",
+  "map": "haven",
+  "side": "attack",
+  "kills": 8,
+  "rounds_total": 12,
+  "rounds_with_kill": 4,
+  "share_rounds": 0.333,
+  "series": 1,
+  "players": [
+   {
+    "player": "Bob",
+    "character": "sova",
+    "kills": 6,
+    "rounds": 3,
+    "share_rounds": 0.25
+   },
+   {
+    "player": "zoriental",
+    "character": "jett",
+    "kills": 2,
+    "rounds": 1,
+    "share_rounds": 0.083
+   }
+  ],
+  "top_cells": [
+   {
+    "col": 14,
+    "row": 16,
+    "x": 2074.1,
+    "y": -7553.2,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.083
+   },
+   {
+    "col": 14,
+    "row": 13,
+    "x": 2074.1,
+    "y": -8743.5,
+    "kills": 3,
+    "rounds": 1,
+    "share_rounds": 0.083
+   },
+   {
+    "col": 13,
+    "row": 20,
+    "x": 1675.9,
+    "y": -5966.1,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.083
+   }
+  ]
+ },
+ {
+  "team": "HIMMERS",
+  "map": "ascent",
+  "side": "defense",
+  "kills": 7,
+  "rounds_total": 12,
+  "rounds_with_kill": 4,
+  "share_rounds": 0.333,
+  "series": 1,
+  "players": [
+   {
+    "player": "ennui",
+    "character": "jett",
+    "kills": 7,
+    "rounds": 4,
+    "share_rounds": 0.333
+   }
+  ],
+  "top_cells": [
+   {
+    "col": 26,
+    "row": 6,
+    "x": 6885.7,
+    "y": -8218.3,
+    "kills": 2,
+    "rounds": 2,
+    "share_rounds": 0.167
+   },
+   {
+    "col": 10,
+    "row": 7,
+    "x": -200.0,
+    "y": -7775.0,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.083
+   },
+   {
+    "col": 25,
+    "row": 6,
+    "x": 6442.9,
+    "y": -8218.3,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.083
+   }
+  ]
+ },
+ {
+  "team": "Evil Geniuses",
+  "map": "fracture",
+  "side": "defense",
+  "kills": 5,
+  "rounds_total": 12,
+  "rounds_with_kill": 3,
+  "share_rounds": 0.25,
+  "series": 1,
+  "players": [
+   {
+    "player": "icy",
+    "character": "raze",
+    "kills": 5,
+    "rounds": 3,
+    "share_rounds": 0.25
+   }
+  ],
+  "top_cells": [
+   {
+    "col": 16,
+    "row": 11,
+    "x": 9423.2,
+    "y": -2422.5,
+    "kills": 2,
+    "rounds": 1,
+    "share_rounds": 0.083
+   },
+   {
+    "col": 12,
+    "row": 20,
+    "x": 7866.1,
+    "y": 1042.5,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.083
+   },
+   {
+    "col": 14,
+    "row": 4,
+    "x": 8644.6,
+    "y": -5117.5,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.083
+   }
+  ]
+ },
+ {
+  "team": ":3",
+  "map": "split",
+  "side": "attack",
+  "kills": 5,
+  "rounds_total": 13,
+  "rounds_with_kill": 3,
+  "share_rounds": 0.231,
+  "series": 1,
+  "players": [
+   {
+    "player": "Elab0rate",
+    "character": "chamber",
+    "kills": 5,
+    "rounds": 3,
+    "share_rounds": 0.231
+   }
+  ],
+  "top_cells": [
+   {
+    "col": 20,
+    "row": 6,
+    "x": 5152.7,
+    "y": -7300.0,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.077
+   },
+   {
+    "col": 1,
+    "row": 10,
+    "x": -2820.5,
+    "y": -5607.7,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.077
+   },
+   {
+    "col": 23,
+    "row": 14,
+    "x": 6411.6,
+    "y": -3915.4,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.077
+   }
+  ]
+ },
+ {
+  "team": ":3",
+  "map": "split",
+  "side": "defense",
+  "kills": 5,
+  "rounds_total": 12,
+  "rounds_with_kill": 4,
+  "share_rounds": 0.333,
+  "series": 1,
+  "players": [
+   {
+    "player": "Elab0rate",
+    "character": "chamber",
+    "kills": 5,
+    "rounds": 4,
+    "share_rounds": 0.333
+   }
+  ],
+  "top_cells": [
+   {
+    "col": 27,
+    "row": 8,
+    "x": 8090.2,
+    "y": -6453.8,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.083
+   },
+   {
+    "col": 0,
+    "row": 10,
+    "x": -3240.2,
+    "y": -5607.7,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.083
+   },
+   {
+    "col": 19,
+    "row": 13,
+    "x": 4733.0,
+    "y": -4338.5,
+    "kills": 1,
+    "rounds": 1,
+    "share_rounds": 0.083
+   }
+  ]
+ }
+]

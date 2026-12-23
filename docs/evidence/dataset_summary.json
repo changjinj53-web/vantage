@@ -1,0 +1,51 @@
+{
+ "source": "GRID esports data — Cloud9 x JetBrains Sky's The Limit 2026 starter (val)",
+ "scope": "All 28 VALORANT series in the starter whose teams field contains Cloud9 (VCT Americas 2025 Kickoff / Stage 1 / Stage 2 + Game Changers NA 2026), fetched 2026-12-23",
+ "counts": {
+  "series_scanned": 28,
+  "series_used": 28,
+  "series_skipped_invalid": 0,
+  "games": 69,
+  "games_skipped_invalid": 0,
+  "rounds": 1408,
+  "casts": 48533,
+  "kills": 9844,
+  "casts_unmapped": 0
+ },
+ "maps": {
+  "abyss": 3,
+  "ascent": 4,
+  "bind": 2,
+  "corrode": 3,
+  "fracture": 4,
+  "haven": 12,
+  "icebox": 4,
+  "lotus": 21,
+  "pearl": 8,
+  "split": 4,
+  "summit": 3,
+  "sunset": 1
+ },
+ "patches": {
+  "10.00": 7,
+  "10.05": 5,
+  "null": 3,
+  "10.06": 5,
+  "10.07": 7,
+  "11.00": 21,
+  "12.11": 4,
+  "13.01": 2,
+  "13.02": 10,
+  "13.04": 2,
+  "13.05": 3
+ },
+ "phases": {
+  "setup": 11943,
+  "live": 36590
+ },
+ "sides": {
+  "defense": 23775,
+  "attack": 24758
+ },
+ "teams_in_cast_data": 20
+}

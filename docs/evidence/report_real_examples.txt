@@ -1,0 +1,59 @@
+$ python3 -m vantage report --dataset build/dataset.json.gz --team "G2 Esports" --map icebox --side attack --limit 3 --operators
+== Vantage report — G2 Esports on icebox (attack) ==
+rounds analysed: 12  |  casts: 208  |  rounds with a cast: 12  |  series: 1  |  games: 1
+
+Top 3 utility insights (sample size shown on every line):
+
+1. [medium] G2 Esports on attack (icebox): Killjoy Turret is cast from cell (7,8) in 11 of 12 rounds (92%), and the ability is used in 12 of 12 rounds (100%).
+   evidence: rounds 12 | rounds with cast 12 | casts 14 (1.17/round) | top-cell casts 11 | series 1
+   anti-strat: Break the turret from cover before the round starts, or flash the arc it watches before the entry; don't walk its rail with a dry push.
+
+2. [medium] G2 Esports on attack (icebox): Viper Toxic Screen is cast from cell (16,8) in 8 of 12 rounds (67%), and the ability is used in 12 of 12 rounds (100%).
+   evidence: rounds 12 | rounds with cast 12 | casts 12 (1.0/round) | top-cell casts 8 | series 1
+   anti-strat: This cell is the Viper's wall-cast anchor: the wall usually goes up before the round starts. Pressure or flash the Viper before the cast (or take the lane the wall leaves open) instead of walking into it.
+
+3. [medium] G2 Esports on attack (icebox): Viper Poison Cloud is cast from cell (11,10) in 7 of 12 rounds (58%), and the ability is used in 11 of 12 rounds (92%).
+   evidence: rounds 12 | rounds with cast 11 | casts 11 (0.92/round) | top-cell casts 7 | series 1
+   anti-strat: A default Viper smoke cell: don't read a dry push off it — wait the cloud out from cover, or hit the opposite lane on the same beat and keep a recon for the one-way angle inside it.
+
+== Operator profile (operator): 0 kills in 0 of 12 rounds (0%) ==
+
+$ python3 -m vantage report --dataset build/dataset.json.gz --team "Leviatán Esports" --map haven --side attack --limit 3
+== Vantage report — Leviatán Esports on haven (attack) ==
+rounds analysed: 11  |  casts: 266  |  rounds with a cast: 11  |  series: 1  |  games: 1
+
+Top 3 utility insights (sample size shown on every line):
+
+1. [medium] Leviatán Esports on attack (haven): Cypher Trapwire is cast from cell (16,24) in 10 of 11 rounds (91%), and the ability is used in 11 of 11 rounds (100%).
+   evidence: rounds 11 | rounds with cast 11 | casts 23 (2.09/round) | top-cell casts 10 | series 1
+   anti-strat: Clear this cell before committing: a Recon Bolt, a Snake Bite or a Jett Cloudburst into the choke lets an entry pair break the wire without giving a body.
+
+2. [medium] Leviatán Esports on attack (haven): Cypher Cyber Cage is cast from cell (17,22) in 8 of 11 rounds (73%), and the ability is used in 11 of 11 rounds (100%).
+   evidence: rounds 11 | rounds with cast 11 | casts 19 (1.73/round) | top-cell casts 8 | series 1
+   anti-strat: Pre-clear or recon the cage cell; don't enter the cage blind — Cypher usually plays off the tag.
+
+3. [medium] Leviatán Esports on attack (haven): Cypher Spycam is cast from cell (18,20) in 7 of 11 rounds (64%), and the ability is used in 11 of 11 rounds (100%).
+   evidence: rounds 11 | rounds with cast 11 | casts 13 (1.18/round) | top-cell casts 7 | series 1
+   anti-strat: Treat the cell as watched before the round: path around the camera cone or break it from cover.
+
+$ python3 -m vantage report --dataset build/dataset.json.gz --team "Evil Geniuses" --map icebox --side defense --limit 2 --operators
+== Vantage report — Evil Geniuses on icebox (defense) ==
+rounds analysed: 14  |  casts: 221  |  rounds with a cast: 14  |  series: 1  |  games: 1
+
+Top 2 utility insights (sample size shown on every line):
+
+1. [medium] Evil Geniuses on defense (icebox): Viper Toxic Screen is cast from cell (8,19) in 14 of 14 rounds (100%), and the ability is used in 14 of 14 rounds (100%).
+   evidence: rounds 14 | rounds with cast 14 | casts 14 (1.0/round) | top-cell casts 14 | series 1
+   anti-strat: On attack against this setup: this cell is the Viper's wall-cast anchor: the wall usually goes up before the round starts. Pressure or flash the Viper before the cast (or take the lane the wall leaves open) instead of walking into it.
+
+2. [medium] Evil Geniuses on defense (icebox): Killjoy Turret is cast from cell (12,20) in 9 of 14 rounds (64%), and the ability is used in 14 of 14 rounds (100%).
+   evidence: rounds 14 | rounds with cast 14 | casts 17 (1.21/round) | top-cell casts 10 | series 1
+   anti-strat: On attack against this setup: break the turret from cover before the round starts, or flash the arc it watches before the entry; don't walk its rail with a dry push.
+
+== Operator profile (operator): 8 kills in 5 of 14 rounds (36%) ==
+   yay (jett) — 8 kills in 5 rounds
+   cell (7,22) — 1 kills, 1 rounds (7%)
+   cell (10,19) — 1 kills, 1 rounds (7%)
+   cell (14,13) — 1 kills, 1 rounds (7%)
+   cell (12,21) — 1 kills, 1 rounds (7%)
+   cell (17,23) — 1 kills, 1 rounds (7%)

@@ -1,0 +1,20 @@
+[project]
+name = "vantage"
+version = "0.1.0"
+description = "Vantage — a VALORANT utility atlas for Cloud9 coaches (Cloud9 x JetBrains Sky's The Limit 2026, Category 1)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Changjin Jung" }]
+dependencies = [
+  "zstandard>=0.22; python_version < '3.14'",
+]
+
+[project.urls]
+Documentation = "docs/ARCHITECTURE.md"
+
+[tool.setuptools]
+packages = ["vantage"]
+
+[tool.unittest]
+# python -m unittest discover -s tests -v

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+
+# Vantage derived cache (never commit)
+build/
+dist/
+
+# GRID Sky's The Limit 2026 hackathon data: licensed, must NOT be committed
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+
+# OS / editor noise (keep .idea, .junie, .air on purpose: hackathon encourages them as evidence)
+.DS_Store
+Thumbs.db

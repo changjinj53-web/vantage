@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vantage — Cloud9 VALORANT utility atlas</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2230;
+    --line: #2a3343;
+    --text: #e6edf3;
+    --muted: #8b98a9;
+    --accent: #f2b84b;
+    --accent-2: #4cc2ff;
+    --good: #3fb950;
+    --warn: #d29922;
+    --bad: #f85149;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  body { line-height: 1.45; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline;
+    padding: 18px 22px 10px; border-bottom: 1px solid var(--line); }
+  .brand { font-size: 26px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent); }
+  .brand small { color: var(--muted); font-weight: 500; letter-spacing: normal; font-size: 13px; margin-left: 10px; }
+  .dataset-pill { margin-left: auto; color: var(--muted); font-size: 12.5px; text-align: right; }
+  main { padding: 16px 22px 40px; max-width: 1400px; margin: 0 auto; }
+  .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .field label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  select, button.seg { appearance: none; background: var(--panel); color: var(--text);
+    border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; font-size: 14px; width: 100%; }
+  select:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+  .segmented { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .segmented button { flex: 1; background: var(--panel); color: var(--muted); border: 0; padding: 9px 6px;
+    font-size: 13.5px; cursor: pointer; }
+  .segmented button.active { background: var(--accent); color: #161b22; font-weight: 700; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 14px; }
+  @media (max-width: 980px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+  .card h2 { margin: 0 0 8px; font-size: 15px; letter-spacing: 0.02em; }
+  .card h2 .sub { color: var(--muted); font-weight: 400; font-size: 12.5px; margin-left: 6px; }
+  .canvas-wrap { position: relative; }
+  canvas { width: 100%; height: auto; display: block; border-radius: 8px; background: #0b1018; cursor: crosshair; }
+  .hover-line { font-size: 12.5px; color: var(--muted); margin-top: 6px; min-height: 18px; }
+  .legend { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .legend .bar { flex: 1; height: 8px; border-radius: 4px;
+    background: linear-gradient(90deg, #13233b, #1f5f8b, #2ea6c9, #f2b84b, #f08a24); }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .stat { background: var(--panel-2); border-radius: 8px; padding: 9px 10px; }
+  .stat .n { font-size: 21px; font-weight: 700; }
+  .stat .l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { background: var(--panel-2); border: 1px solid var(--line); border-radius: 20px;
+    padding: 4px 10px; font-size: 12px; color: var(--text); }
+  .chip b { color: var(--accent); }
+  .insights { margin-top: 14px; display: grid; gap: 10px; }
+  .insight { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .insight .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--line); color: var(--muted); }
+  .badge.high { color: var(--good); border-color: #245c33; }
+  .badge.medium { color: var(--warn); border-color: #5c4b1e; }
+  .badge.low { color: var(--muted); }
+  .insight .claim { font-size: 14.5px; }
+  .insight .ev { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  .insight .anti { margin-top: 6px; font-size: 13px; color: #cfe3f5; border-left: 2px solid var(--accent-2); padding-left: 8px; }
+  .ops { margin-top: 14px; }
+  .ops .row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .ops .row:last-child { border-bottom: 0; }
+  footer { color: var(--muted); font-size: 12px; margin-top: 18px; }
+  .error { color: var(--bad); font-size: 13px; }
+  .loading { opacity: 0.55; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">VANTAGE<small>Cloud9 × JetBrains · Sky's The Limit 2026 — VALORANT utility atlas</small></div>
+  <div class="dataset-pill" id="datasetPill">loading dataset…</div>
+</header>
+<main>
+  <div class="filters">
+    <div class="field"><label for="team">Opponent team</label><select id="team"></select></div>
+    <div class="field"><label for="map">Map</label><select id="map"></select></div>
+    <div class="field"><label>Side (of that team)</label>
+      <div class="segmented" id="sideSeg">
+        <button data-side="defense">Defense</button>
+        <button data-side="attack">Attack</button>
+        <button data-side="" class="active">Both</button>
+      </div>
+    </div>
+    <div class="field"><label for="character">Agent</label><select id="character"></select></div>
+    <div class="field"><label for="ability">Ability</label><select id="ability"></select></div>
+    <div class="field"><label for="phase">Phase</label>
+      <select id="phase">
+        <option value="">All phases</option>
+        <option value="setup">Setup (pre-round)</option>
+        <option value="live">Live round</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="card">
+      <h2>Cast-position heatmap <span class="sub" id="heatTitle"></span></h2>
+      <div class="canvas-wrap"><canvas id="heat" width="1120" height="760"></canvas></div>
+      <div class="hover-line" id="hoverLine">Hover a cell for counts.</div>
+      <div class="legend"><span>low</span><span class="bar"></span><span>high</span></div>
+      <div class="chips" id="topCells"></div>
+      <div class="loading" id="heatLoading" hidden>loading…</div>
+    </div>
+    <div class="card">
+      <h2>Sample size <span class="sub">every claim shows its evidence</span></h2>
+      <div class="stats" id="stats"></div>
+      <div class="error" id="errorBox"></div>
+    </div>
+  </div>
+
+  <div class="insights" id="insights"></div>
+
+  <div class="card ops">
+    <h2>Operator (sniper) profile <span class="sub" id="opTitle"></span></h2>
+    <div class="stats" id="opStats"></div>
+    <div id="opCells" class="chips"></div>
+    <div id="opPlayers"></div>
+  </div>
+
+  <footer>
+    Vantage reads the official GRID esports data starter from a local clone (STL_DATA_DIR). Each cell is the
+    <b>position of the player at the moment the ability was cast</b> (for placed utility such as Trapwire or Turret that
+    is the placement spot; for thrown utility it is the release point). Derived aggregates only — raw GRID data is
+    licensed for the hackathon and is never redistributed with this project.
+  </footer>
+</main>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const state = { summary: null, team: "", map: "", side: "defense", character: "", ability: "", phase: "" };
+  let heatData = null;
+
+  async function api(path) {
+    const res = await fetch(path);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.status);
+    return data;
+  }
+
+  function fillSelect(el, options, allLabel) {
+    el.innerHTML = "";
+    if (allLabel) {
+      const o = document.createElement("option");
+      o.value = ""; o.textContent = allLabel; el.appendChild(o);
+    }
+    options.forEach((opt) => {
+      const o = document.createElement("option");
+      if (typeof opt === "string") { o.value = opt; o.textContent = opt; }
+      else { o.value = opt.value; o.textContent = opt.label; }
+      el.appendChild(o);
+    });
+  }
+
+  function query() {
+    const q = new URLSearchParams();
+    if (state.team) q.set("team", state.team);
+    if (state.map) q.set("map", state.map);
+    if (state.side) q.set("side", state.side);
+    if (state.character) q.set("character", state.character);
+    if (state.ability) q.set("ability", state.ability);
+    if (state.phase) q.set("phase", state.phase);
+    return q.toString();
+  }
+
+  function palette(t) {
+    // 0..1 -> rgb along a dark-blue → cyan → amber ramp
+    const stops = [
+      [19, 35, 59], [31, 95, 139], [46, 166, 201], [242, 184, 75], [240, 138, 36]
+    ];
+    const x = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+    const i = Math.min(stops.length - 2, Math.floor(x));
+    const f = x - i;
+    const c = stops[i].map((v, k) => Math.round(v + (stops[i + 1][k] - v) * f));
+    return `rgb(${c[0]},${c[1]},${c[2]})`;
+  }
+
+  function drawHeat(hm) {
+    const canvas = $("heat");
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width, H = canvas.height, pad = 26;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#0b1018"; ctx.fillRect(0, 0, W, H);
+    const cols = hm.cols, rows = hm.rows;
+    const cw = (W - pad * 2) / cols, ch = (H - pad * 2) / rows;
+    const max = hm.max || 1;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const n = hm.grid[r][c];
+        const x = pad + c * cw, y = pad + r * ch;
+        if (n > 0) {
+          ctx.fillStyle = palette(n / max);
+          ctx.globalAlpha = 0.95;
+          ctx.fillRect(x + 0.5, y + 0.5, cw - 1, ch - 1);
+          ctx.globalAlpha = 1;
+          if (cw > 22 && ch > 22 && n >= Math.max(2, Math.ceil(max * 0.25))) {
+            ctx.fillStyle = n / max > 0.55 ? "#161b22" : "#e6edf3";
+            ctx.font = `${Math.max(10, Math.min(15, cw * 0.42))}px ui-monospace, Menlo, Consolas, monospace`;
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText(String(n), x + cw / 2, y + ch / 2);
+          }
+        } else {
+          ctx.strokeStyle = "rgba(42,51,67,0.55)";
+          ctx.strokeRect(x + 0.5, y + 0.5, cw - 1, ch - 1);
+        }
+      }
+    }
+    // frame + axis caption
+    ctx.strokeStyle = "#2a3343"; ctx.lineWidth = 1;
+    ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+    ctx.fillStyle = "#8b98a9"; ctx.font = "12px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("map bounds x: " + hm.bounds.min.x + " → " + hm.bounds.max.x, pad, 16);
+    ctx.textAlign = "right";
+    ctx.fillText("y: " + hm.bounds.min.y + " → " + hm.bounds.max.y, W - pad, 16);
+    heatData = hm;
+  }
+
+  function renderStats(hm) {
+    const items = [
+      [hm.rounds_total, "rounds analysed"],
+      [hm.rounds_with_cast, "rounds with cast (" + Math.round(hm.share_rounds * 100) + "%)"],
+      [hm.casts, "casts (" + hm.casts_per_round + "/round)"],
+      [hm.series, "series · " + hm.games + " games"],
+    ];
+    $("stats").innerHTML = items.map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+    $("heatTitle").textContent = [hm.team, hm.map, hm.side || "both sides",
+      hm.character ? hm.character : null, hm.ability ? hm.ability : null, hm.phase ? hm.phase : null]
+      .filter(Boolean).join(" · ");
+  }
+
+  function renderTopCells(hm) {
+    if (!hm.top_cells.length) { $("topCells").innerHTML = `<span class="chip">no casts match these filters</span>`; return; }
+    $("topCells").innerHTML = hm.top_cells.slice(0, 8).map((c) =>
+      `<span class="chip">cell <b>(${c.col},${c.row})</b> — ${c.casts} casts · ${c.rounds} rounds · ${Math.round(c.share_rounds * 100)}%</span>`
+    ).join("");
+  }
+
+  function renderInsights(list) {
+    const box = $("insights");
+    if (!list.length) {
+      box.innerHTML = `<div class="card"><h2>Insights</h2><div class="ev">Not enough rounds for this filter — try another side, agent or phase.</div></div>`;
+      return;
+    }
+    box.innerHTML = list.map((i) => {
+      const m = i.metrics;
+      return `<div class="insight">
+        <div class="head">
+          <span class="badge ${i.confidence}">${i.confidence} confidence</span>
+          <span class="badge">${i.character_name} · ${i.ability_name}</span>
+          <span class="badge">cell (${i.cell.col},${i.cell.row})</span>
+        </div>
+        <div class="claim">${i.claim}</div>
+        <div class="ev">evidence: ${m.rounds_total} rounds · ${m.rounds_with_cast} rounds with cast · ${m.casts} casts
+          (${m.casts_per_round}/round) · top-cell ${m.top_cell_casts} casts / ${m.top_cell_rounds} rounds ·
+          ${m.series} series / ${m.games} games</div>
+        <div class="anti">Anti-strat: ${i.anti_strat}</div>
+      </div>`;
+    }).join("");
+  }
+
+  function renderOperators(op) {
+    $("opTitle").textContent = `${op.team} · ${op.map} · ${op.side || "both sides"} · weapon: ${op.weapon}`;
+    const items = [
+      [op.kills, "kills"],
+      [op.rounds_with_kill, "rounds with kill (" + Math.round(op.share_rounds * 100) + "%)"],
+      [op.series, "series · " + op.games + " games"],
+      [op.rounds_total, "rounds analysed"],
+    ];
+    $("opStats").innerHTML = items.map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+    $("opCells").innerHTML = op.top_cells.length
+      ? op.top_cells.map((c) => `<span class="chip">cell <b>(${c.col},${c.row})</b> — ${c.kills} kills · ${c.rounds} rounds</span>`).join("")
+      : `<span class="chip">no ${op.weapon} kills in this slice</span>`;
+    $("opPlayers").innerHTML = op.players.length
+      ? op.players.map((p) => `<div class="row"><span>${p.player} <span style="color:var(--muted)">(${p.character || "?"})</span></span><span>${p.kills} kills · ${p.rounds} rounds (${Math.round(p.share_rounds * 100)}%)</span></div>`).join("")
+      : "";
+  }
+
+  async function refresh() {
+    if (!state.team || !state.map) return;
+    $("heatLoading").hidden = false;
+    $("errorBox").textContent = "";
+    try {
+      const q = query();
+      const [hm, ins, op] = await Promise.all([
+        api("/api/heatmap?" + q),
+        api("/api/insights?" + q + "&limit=6"),
+        api("/api/operators?" + q),
+      ]);
+      drawHeat(hm);
+      renderStats(hm);
+      renderTopCells(hm);
+      renderInsights(ins.insights);
+      renderOperators(op);
+    } catch (err) {
+      $("errorBox").textContent = "Error: " + err.message;
+    } finally {
+      $("heatLoading").hidden = true;
+    }
+  }
+
+  function onCellHover(ev) {
+    if (!heatData) return;
+    const canvas = $("heat"), rect = canvas.getBoundingClientRect();
+    const px = (ev.clientX - rect.left) * (canvas.width / rect.width);
+    const py = (ev.clientY - rect.top) * (canvas.height / rect.height);
+    const pad = 26, cw = (canvas.width - pad * 2) / heatData.cols, ch = (canvas.height - pad * 2) / heatData.rows;
+    const c = Math.floor((px - pad) / cw), r = Math.floor((py - pad) / ch);
+    if (c < 0 || r < 0 || c >= heatData.cols || r >= heatData.rows) { $("hoverLine").textContent = "Hover a cell for counts."; return; }
+    const n = heatData.grid[r][c];
+    const tc = heatData.top_cells.find((x) => x.col === c && x.row === r);
+    $("hoverLine").textContent = `cell (${c},${r}) — ${n} cast${n === 1 ? "" : "s"}` +
+      (tc ? ` · ${tc.rounds} rounds · ${Math.round(tc.share_rounds * 100)}% of rounds analysed` : "");
+  }
+
+  async function boot() {
+    const s = await api("/api/summary");
+    state.summary = s;
+    const counts = s.counts || {};
+    $("datasetPill").textContent = `${counts.games || 0} games · ${(counts.rounds || 0).toLocaleString()} rounds · ` +
+      `${(counts.casts || 0).toLocaleString()} casts · ${(counts.series_used || 0)} series` +
+      (s.source && s.source.indexOf("synthetic") >= 0 ? " · SYNTHETIC DEMO DATA" : "");
+
+    fillSelect($("team"), s.teams.map((t) => ({ value: t.name, label: `${t.name} (${t.casts} casts)` })));
+    fillSelect($("map"), s.maps);
+    fillSelect($("character"), s.characters.map((c) => c.replace(/-/g, " ")), "All agents");
+    fillSelect($("ability"), s.abilities, "All abilities");
+
+    state.team = s.teams.length ? s.teams[0].name : "";
+    state.map = s.maps.length ? s.maps[0] : "";
+    $("team").value = state.team;
+    $("map").value = state.map;
+
+    $("team").addEventListener("change", (e) => { state.team = e.target.value; refresh(); });
+    $("map").addEventListener("change", (e) => { state.map = e.target.value; refresh(); });
+    $("character").addEventListener("change", (e) => { state.character = e.target.value; refresh(); });
+    $("ability").addEventListener("change", (e) => { state.ability = e.target.value; refresh(); });
+    $("phase").addEventListener("change", (e) => { state.phase = e.target.value; refresh(); });
+    $("sideSeg").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      [...$("sideSeg").children].forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      state.side = b.dataset.side;
+      refresh();
+    });
+    $("heat").addEventListener("mousemove", onCellHover);
+    $("heat").addEventListener("mouseleave", () => { $("hoverLine").textContent = "Hover a cell for counts."; });
+
+    await refresh();
+  }
+
+  boot().catch((err) => { $("errorBox").textContent = "Failed to load: " + err.message; });
+})();
+</script>
+</body>
+</html>
